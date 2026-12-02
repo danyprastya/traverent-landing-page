@@ -211,7 +211,7 @@ export function SchedulePicker({
 
   const closePopover = useCallback(() => {
     setPopAnimOpen(false);
-    window.setTimeout(() => setActivePopover(null), 200);
+    window.setTimeout(() => setActivePopover(null), 210);
   }, []);
 
   const openDatePicker = () => {

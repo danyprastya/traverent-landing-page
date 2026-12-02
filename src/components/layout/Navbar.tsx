@@ -24,7 +24,7 @@ export function Navbar({ variant = 'floating', className }: NavbarProps) {
         className={cn(
           'mx-auto flex w-full max-w-4xl items-center justify-between rounded-md px-3 py-2 transition-all duration-300 sm:px-4 sm:py-2.5',
           variant === 'floating'
-            ? 'pointer-events-auto border border-neutral-100/80 bg-white/95 shadow-md backdrop-blur-md'
+            ? 'pointer-events-auto border border-neutral-200/80 bg-white/95 backdrop-blur-md'
             : 'border border-neutral-200/80 bg-white'
         )}
       >
@@ -122,7 +122,7 @@ export function Navbar({ variant = 'floating', className }: NavbarProps) {
       {mobileMenuOpen ? (
         <div
           id="mobile-nav-panel"
-          className="pointer-events-auto mx-auto mt-2 w-full max-w-4xl rounded-md border border-neutral-200/80 bg-white/95 p-3 shadow-md backdrop-blur-md md:hidden"
+          className="pointer-events-auto mx-auto mt-2 w-full max-w-4xl rounded-md border border-neutral-200/80 bg-white/95 p-3 backdrop-blur-md md:hidden"
         >
           <ul className="space-y-1 text-xs font-medium text-neutral-700">
             {NAV_ITEMS.map((item) => (

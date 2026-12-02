@@ -80,7 +80,7 @@ export function TestimonialsSection() {
             subheading={review.city}
             text={review.quote[locale]}
             avatarSrc={review.avatar}
-            delayMs={idx * 70}
+            delayMs={idx * 80}
           />
         ))}
       </div>

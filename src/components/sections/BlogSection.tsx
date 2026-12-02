@@ -38,7 +38,7 @@ export function BlogSection({ excludeSlug }: BlogSectionProps) {
               imageSrc={post.coverImage}
               authorName={post.author}
               authorAvatar={post.authorAvatar}
-              delayMs={idx * 70}
+              delayMs={idx * 80}
             />
           ))}
         </div>
