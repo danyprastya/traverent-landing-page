@@ -3,35 +3,34 @@
 import { useEffect } from 'react';
 
 /**
- * Observes `.reveal`, `.dia-reveal`, and `[data-spell-reveal]` elements to replicate
- * the exact entrance animations from the original HTML demo without mutating React text nodes.
+ * Pure IntersectionObserver without synchronous `getBoundingClientRect()` calls,
+ * eliminating Lighthouse "Forced reflow" warnings and keeping CLS at 0.
  */
 export function useRevealObserver(deps: ReadonlyArray<unknown> = []) {
   useEffect(() => {
     const targets = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        '.reveal, .dia-reveal, [data-spell-reveal]'
-      )
+      document.querySelectorAll<HTMLElement>('.reveal, .dia-reveal')
     );
     if (targets.length === 0) return;
 
     const activate = (el: HTMLElement) => {
-      if (el.hasAttribute('data-spell-reveal')) {
-        el.classList.add('spell-visible');
+      if (el.classList.contains('dia-reveal')) {
+        el.classList.add('dia-animating');
+        el.addEventListener(
+          'animationend',
+          () => {
+            el.classList.remove('dia-animating');
+            el.classList.add('is-visible');
+          },
+          { once: true }
+        );
       } else {
         el.classList.add('is-visible');
-        if (el.classList.contains('dia-reveal')) {
-          el.addEventListener(
-            'animationend',
-            () => el.classList.add('dia-done'),
-            { once: true }
-          );
-        }
       }
     };
 
     if (!('IntersectionObserver' in window)) {
-      targets.forEach(activate);
+      targets.forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
@@ -43,24 +42,17 @@ export function useRevealObserver(deps: ReadonlyArray<unknown> = []) {
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
 
     targets.forEach((el) => {
       if (
         el.classList.contains('is-visible') ||
-        el.classList.contains('spell-visible')
+        el.classList.contains('dia-animating')
       ) {
         return;
       }
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => activate(el));
-        });
-      } else {
-        observer.observe(el);
-      }
+      observer.observe(el);
     });
 
     return () => observer.disconnect();

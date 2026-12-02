@@ -355,13 +355,13 @@ export function SchedulePicker({
           <button
             type="button"
             onClick={openDatePicker}
-            className="px-4 py-0.5 text-left"
+            className="px-3.5 py-0.5 text-left sm:px-4"
           >
-            <span className="block text-xs-tight text-neutral-500">{t.lblStart}</span>
+            <span className="block text-xs-tight text-neutral-600">{t.lblStart}</span>
             <span
               className={cn(
-                'mt-0.5 block truncate text-sm-tight',
-                schedule.startDate ? 'font-medium text-neutral-900' : 'text-neutral-400'
+                'mt-0.5 block truncate text-xs sm:text-sm-tight',
+                schedule.startDate ? 'font-medium text-neutral-900' : 'text-neutral-500'
               )}
             >
               {schedule.startDate ? formatShortDate(schedule.startDate, locale) : t.phDate}
@@ -371,13 +371,13 @@ export function SchedulePicker({
           <button
             type="button"
             onClick={openDatePicker}
-            className="px-4 py-0.5 text-left"
+            className="px-3.5 py-0.5 text-left sm:px-4"
           >
-            <span className="block text-xs-tight text-neutral-500">{t.lblEnd}</span>
+            <span className="block text-xs-tight text-neutral-600">{t.lblEnd}</span>
             <span
               className={cn(
-                'mt-0.5 block truncate text-sm-tight',
-                schedule.endDate ? 'font-medium text-neutral-900' : 'text-neutral-400'
+                'mt-0.5 block truncate text-xs sm:text-sm-tight',
+                schedule.endDate ? 'font-medium text-neutral-900' : 'text-neutral-500'
               )}
             >
               {schedule.endDate ? formatShortDate(schedule.endDate, locale) : t.phDate}
@@ -502,13 +502,13 @@ export function SchedulePicker({
           <button
             type="button"
             onClick={() => openTimePicker('t1')}
-            className="px-4 py-0.5 text-left"
+            className="px-3.5 py-0.5 text-left sm:px-4"
           >
-            <span className="block text-xs-tight text-neutral-500">{t.lblT1}</span>
+            <span className="block text-xs-tight text-neutral-600">{t.lblT1}</span>
             <span
               className={cn(
-                'mt-0.5 block text-sm-tight',
-                schedule.pickupTime ? 'font-medium text-neutral-900' : 'text-neutral-400'
+                'mt-0.5 block text-xs sm:text-sm-tight',
+                schedule.pickupTime ? 'font-medium text-neutral-900' : 'text-neutral-500'
               )}
             >
               {schedule.pickupTime || t.phTime}
@@ -518,13 +518,13 @@ export function SchedulePicker({
           <button
             type="button"
             onClick={() => openTimePicker('t2')}
-            className="px-4 py-0.5 text-left"
+            className="px-3.5 py-0.5 text-left sm:px-4"
           >
-            <span className="block text-xs-tight text-neutral-500">{t.lblT2}</span>
+            <span className="block text-xs-tight text-neutral-600">{t.lblT2}</span>
             <span
               className={cn(
-                'mt-0.5 block text-sm-tight',
-                schedule.returnTime ? 'font-medium text-neutral-900' : 'text-neutral-400'
+                'mt-0.5 block text-xs sm:text-sm-tight',
+                schedule.returnTime ? 'font-medium text-neutral-900' : 'text-neutral-500'
               )}
             >
               {schedule.returnTime || t.phTime}

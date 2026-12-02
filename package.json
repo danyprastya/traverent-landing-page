@@ -28,5 +28,12 @@
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.2"
-  }
+  },
+  "browserslist": [
+    "chrome >= 105",
+    "edge >= 105",
+    "firefox >= 110",
+    "safari >= 16",
+    "ios_saf >= 16"
+  ]
 }

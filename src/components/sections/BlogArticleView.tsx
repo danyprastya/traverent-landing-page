@@ -86,7 +86,7 @@ export function BlogArticleView({ post }: BlogArticleViewProps) {
             </h1>
 
             <div className="reveal mt-5 space-y-2.5">
-              <p className="text-xs-tight text-neutral-400">{post.readTime[locale]}</p>
+              <p className="text-xs-tight text-neutral-600">{post.readTime[locale]}</p>
               <div className="flex items-center gap-2 text-xs font-medium text-neutral-700">
                 <span className="relative h-5 w-5 shrink-0 overflow-hidden rounded-full">
                   <Image

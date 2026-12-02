@@ -26,7 +26,7 @@ export function FaqAccordionItem({
 
   return (
     <div
-      className={cn('reveal py-4', className)}
+      className={cn('reveal py-3.5 sm:py-4', className)}
       style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {heading ? (
@@ -37,13 +37,13 @@ export function FaqAccordionItem({
             aria-expanded={isOpen}
             aria-controls={panelId}
             onClick={onToggle}
-            className="flex w-full cursor-pointer items-center justify-between gap-4 text-left text-sm font-medium"
+            className="flex min-h-10 w-full cursor-pointer items-center justify-between gap-4 text-left text-sm font-medium text-neutral-900"
           >
             <span>{heading}</span>
             <span
               aria-hidden="true"
               className={cn(
-                'text-xl font-light text-neutral-400 transition-transform duration-300',
+                'text-xl font-light text-neutral-500 transition-transform duration-300',
                 isOpen && 'rotate-45'
               )}
             >
@@ -54,7 +54,7 @@ export function FaqAccordionItem({
       ) : null}
 
       {subheading ? (
-        <p className="mt-1 text-xs-tight text-neutral-400">{subheading}</p>
+        <p className="mt-1 text-xs-tight text-neutral-600">{subheading}</p>
       ) : null}
 
       {text || children ? (
@@ -69,7 +69,7 @@ export function FaqAccordionItem({
         >
           <div className="overflow-hidden">
             {text ? (
-              <p className="max-w-md pt-2 text-xs leading-relaxed text-neutral-500">
+              <p className="max-w-md pt-2 text-xs leading-relaxed text-neutral-600">
                 {text}
               </p>
             ) : null}

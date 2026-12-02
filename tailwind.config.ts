@@ -10,9 +10,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          'Plus Jakarta Sans Variable',
-          'Plus Jakarta Sans',
-          'Inter',
+          'var(--font-jakarta)',
           'ui-sans-serif',
           'system-ui',
           'sans-serif',

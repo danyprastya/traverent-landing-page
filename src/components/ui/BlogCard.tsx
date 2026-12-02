@@ -32,36 +32,37 @@ export function BlogCard({
     >
       <Link href={`/blog/${slug}`} className="group block">
         {imageSrc ? (
-          <div className="relative h-52 overflow-hidden rounded bg-neutral-100">
+          <div className="relative h-44 overflow-hidden rounded bg-neutral-100 sm:h-52">
             <Image
               src={imageSrc}
               alt={heading || 'Artikel Traverent Bandung'}
               fill
-              sizes="(max-width: 768px) 92vw, (max-width: 1200px) 31vw, 360px"
+              quality={75}
+              sizes="(max-width: 640px) 88vw, (max-width: 1024px) 45vw, 350px"
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
         ) : null}
 
         {subheading || dateLabel ? (
-          <div className="mt-3 flex justify-between text-xs-tight text-neutral-500">
+          <div className="mt-3 flex justify-between text-xs-tight text-neutral-600">
             {subheading ? <span>{subheading}</span> : <span />}
             {dateLabel ? <span>{dateLabel}</span> : null}
           </div>
         ) : null}
 
         {heading ? (
-          <h3 className="mt-1 text-sm font-medium leading-snug group-hover:text-neutral-600">
+          <h3 className="mt-1 text-sm font-medium leading-snug text-neutral-900 group-hover:text-neutral-600">
             {heading}
           </h3>
         ) : null}
 
         {text ? (
-          <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">{text}</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-neutral-600">{text}</p>
         ) : null}
 
         {authorName ? (
-          <div className="mt-3 flex items-center gap-2 text-xs-tight">
+          <div className="mt-2.5 flex items-center gap-2 text-xs-tight text-neutral-700 sm:mt-3">
             {authorAvatar ? (
               <span className="relative h-5 w-5 shrink-0 overflow-hidden rounded-full">
                 <Image

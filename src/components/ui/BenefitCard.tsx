@@ -69,7 +69,7 @@ export function BenefitCard({
       style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {icon || children ? (
-        <div className="relative h-32">
+        <div className="relative h-24 sm:h-32">
           <div aria-hidden="true" className="rings absolute inset-0" />
           <span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow">
             {children ? children : icon ? <BenefitGlyph icon={icon} /> : null}
@@ -84,9 +84,9 @@ export function BenefitCard({
       {heading ? <h3 className="mt-2 text-sm font-semibold">{heading}</h3> : null}
 
       {text || boldPrefix ? (
-        <p className="mt-1.5 text-xs leading-relaxed text-neutral-500">
+        <p className="mt-1.5 text-xs leading-relaxed text-neutral-600">
           {boldPrefix ? (
-            <strong className="font-semibold text-neutral-700">{boldPrefix}</strong>
+            <strong className="font-semibold text-neutral-800">{boldPrefix}</strong>
           ) : null}
           {text}
         </p>

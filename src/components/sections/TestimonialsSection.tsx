@@ -20,7 +20,7 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section id="testimoni" className="container-wide pb-24">
+    <section id="testimoni" className="container-wide pb-14 sm:pb-24">
       <SectionHeader
         align="split-end"
         subheading={t.testiSubtitle}
@@ -68,7 +68,10 @@ export function TestimonialsSection() {
 
       <div
         ref={sliderRef}
-        className="no-scrollbar mt-8 flex snap-x gap-4 overflow-x-auto"
+        role="region"
+        aria-label={t.testiSubtitle}
+        tabIndex={0}
+        className="no-scrollbar mt-6 flex snap-x gap-3.5 overflow-x-auto sm:mt-8 sm:gap-4"
       >
         {TESTIMONIAL_ITEMS.map((review, idx) => (
           <TestimonialCard
@@ -77,7 +80,7 @@ export function TestimonialsSection() {
             subheading={review.city}
             text={review.quote[locale]}
             avatarSrc={review.avatar}
-            delayMs={idx * 80}
+            delayMs={idx * 70}
           />
         ))}
       </div>

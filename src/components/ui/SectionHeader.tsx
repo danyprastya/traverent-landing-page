@@ -39,7 +39,7 @@ export function SectionHeader({
       {headingMuted ? (
         <>
           {headingTail ? ' ' : <br />}
-          <span className="text-neutral-400">{headingMuted}</span>
+          <span className="text-neutral-500">{headingMuted}</span>
         </>
       ) : null}
       {headingTail ? <span> {headingTail}</span> : null}
@@ -49,7 +49,7 @@ export function SectionHeader({
   if (align === 'split-start' || align === 'split-center' || align === 'split-end') {
     const splitAlignClass =
       align === 'split-start'
-        ? 'flex flex-col justify-between gap-4 md:flex-row md:items-start'
+        ? 'flex flex-col justify-between gap-3 sm:gap-4 md:flex-row md:items-start'
         : align === 'split-center'
           ? 'flex flex-col justify-between gap-3 md:flex-row md:items-center'
           : 'flex items-end justify-between gap-4';
@@ -60,12 +60,12 @@ export function SectionHeader({
           <div>
             {badge ? <span className="reveal badge-outline mb-3">{badge}</span> : null}
             {subheading ? (
-              <p className="reveal text-xs-tight text-neutral-500">{subheading}</p>
+              <p className="reveal text-xs-tight text-neutral-600">{subheading}</p>
             ) : null}
             {hasHeading ? (
               <h2
                 className={cn(
-                  'dia-reveal text-3xl font-medium leading-tight tracking-tight',
+                  'dia-reveal text-2xl font-medium leading-[1.22] tracking-tight sm:text-3xl',
                   subheading && 'mt-1'
                 )}
               >
@@ -76,9 +76,11 @@ export function SectionHeader({
         ) : null}
 
         {text ? (
-          <p className="reveal max-w-xs text-xs text-neutral-500">{text}</p>
+          <p className="reveal max-w-xs text-xs leading-relaxed text-neutral-600">
+            {text}
+          </p>
         ) : null}
-        {children ? <div className="reveal">{children}</div> : null}
+        {children ? <div className="reveal shrink-0">{children}</div> : null}
       </div>
     );
   }
@@ -87,15 +89,15 @@ export function SectionHeader({
     <div className={cn(align === 'center' && 'text-center', className)}>
       {badge ? <span className="reveal badge-outline">{badge}</span> : null}
       {subheading ? (
-        <p className="reveal mb-1 text-xs-tight text-neutral-500">{subheading}</p>
+        <p className="reveal mb-1 text-xs-tight text-neutral-600">{subheading}</p>
       ) : null}
       {hasHeading ? (
         <h2
           className={cn(
-            'dia-reveal leading-tight tracking-tight',
+            'dia-reveal leading-[1.22] tracking-tight',
             align === 'center'
-              ? 'text-center text-4xl font-semibold sm:text-5xl'
-              : 'text-3xl font-medium'
+              ? 'text-center text-2xl font-semibold sm:text-4xl lg:text-5xl'
+              : 'text-2xl font-medium sm:text-3xl'
           )}
         >
           {renderHeadingInner()}
@@ -104,14 +106,14 @@ export function SectionHeader({
       {text ? (
         <p
           className={cn(
-            'reveal mt-3 max-w-md text-xs text-neutral-500',
+            'reveal mt-2.5 max-w-md text-xs leading-relaxed text-neutral-600 sm:mt-3',
             align === 'center' && 'mx-auto'
           )}
         >
           {text}
         </p>
       ) : null}
-      {children ? <div className="reveal mt-4">{children}</div> : null}
+      {children ? <div className="reveal mt-3 sm:mt-4">{children}</div> : null}
     </div>
   );
 }

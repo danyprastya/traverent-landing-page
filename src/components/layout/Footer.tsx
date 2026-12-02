@@ -63,11 +63,11 @@ export function Footer() {
 
   return (
     <footer className="bg-neutral-900 text-neutral-300">
-      <div className="mx-auto grid max-w-5xl gap-10 px-6 py-14 md:grid-cols-[2fr_1fr_1.2fr]">
+      <div className="mx-auto grid max-w-5xl gap-8 px-5 py-10 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-[2fr_1fr_1.2fr]">
         <div>
           <Link
             href="/"
-            className="relative inline-flex h-8 w-36 items-center justify-start"
+            className="relative inline-flex h-7 w-32 items-center justify-start sm:h-8 sm:w-36"
             aria-label={siteEnv.siteName}
           >
             <Image
@@ -78,21 +78,21 @@ export function Footer() {
               className="object-contain object-left"
             />
           </Link>
-          <p className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white">
+          <p className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
             <span>{t.footerTitleLead}</span>
             <br />
-            <span className="text-neutral-500">{t.footerTitleMuted}</span>
+            <span className="text-neutral-400">{t.footerTitleMuted}</span>
           </p>
         </div>
 
         <div className="text-xs">
-          <h2 className="mb-3 text-2xs font-medium uppercase tracking-wider text-neutral-500">
+          <h2 className="mb-3 text-2xs font-medium uppercase tracking-wider text-neutral-400">
             {t.footerNav}
           </h2>
           <ul className="space-y-2">
             {FOOTER_NAV_ITEMS.map((item) => (
               <li key={item.id}>
-                <Link href={item.href} className="hover:text-white">
+                <Link href={item.href} className="text-neutral-300 hover:text-white">
                   {item.label[locale]}
                 </Link>
               </li>
@@ -101,7 +101,7 @@ export function Footer() {
         </div>
 
         <div className="text-xs">
-          <h2 className="mb-3 text-2xs font-medium uppercase tracking-wider text-neutral-500">
+          <h2 className="mb-3 text-2xs font-medium uppercase tracking-wider text-neutral-400">
             {t.footerContact}
           </h2>
           <ul className="space-y-2.5">
@@ -123,7 +123,7 @@ export function Footer() {
             ) : null}
 
             {siteEnv.businessAddress ? (
-              <li className="pt-1 leading-relaxed text-neutral-400">
+              <li className="pt-1 leading-relaxed text-neutral-300">
                 {siteEnv.businessAddress}
               </li>
             ) : null}
@@ -131,7 +131,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 px-6 py-5 text-center text-xs-tight text-neutral-500">
+      <div className="border-t border-white/10 px-5 py-5 text-center text-xs-tight text-neutral-400">
         {t.footerCopy}
       </div>
     </footer>

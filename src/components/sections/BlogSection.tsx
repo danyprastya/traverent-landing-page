@@ -19,7 +19,7 @@ export function BlogSection({ excludeSlug }: BlogSectionProps) {
   if (posts.length === 0) return null;
 
   return (
-    <section id="blog" className="container-wide pb-24">
+    <section id="blog" className="container-wide pb-14 sm:pb-24">
       <div className="surface-muted">
         <SectionHeader
           heading={t.blogTitleLead}
@@ -27,7 +27,7 @@ export function BlogSection({ excludeSlug }: BlogSectionProps) {
           text={t.blogDesc}
         />
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-4 md:grid-cols-3">
           {posts.map((post, idx) => (
             <BlogCard
               key={post.id}
@@ -38,7 +38,7 @@ export function BlogSection({ excludeSlug }: BlogSectionProps) {
               imageSrc={post.coverImage}
               authorName={post.author}
               authorAvatar={post.authorAvatar}
-              delayMs={idx * 80}
+              delayMs={idx * 70}
             />
           ))}
         </div>

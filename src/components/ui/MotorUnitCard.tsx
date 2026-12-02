@@ -53,12 +53,13 @@ export function MotorUnitCard({
       style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {imageSrc ? (
-        <div className="relative flex h-52 items-center justify-center overflow-hidden rounded bg-neutral-100 p-3 text-xs text-neutral-400">
+        <div className="relative flex h-44 items-center justify-center overflow-hidden rounded bg-neutral-100 p-3 text-xs text-neutral-600 sm:h-52">
           <Image
             src={imageSrc}
             alt={imageAlt || heading || 'Unit Motor Traverent'}
             fill
-            sizes="(max-width: 768px) 92vw, (max-width: 1200px) 31vw, 360px"
+            quality={75}
+            sizes="(max-width: 640px) 260px, (max-width: 1024px) 300px, 340px"
             className="object-contain p-3"
           />
         </div>
@@ -67,7 +68,7 @@ export function MotorUnitCard({
       {heading ? <h3 className="mt-3 text-sm font-semibold">{heading}</h3> : null}
 
       {subheading ? (
-        <p className="mt-0.5 text-xs-tight text-neutral-500">{subheading}</p>
+        <p className="mt-0.5 text-xs-tight text-neutral-600">{subheading}</p>
       ) : null}
 
       {badges && badges.length > 0 ? (
@@ -80,14 +81,14 @@ export function MotorUnitCard({
         </div>
       ) : null}
 
-      {text ? <p className="mt-3 text-xs-tight text-neutral-500">{text}</p> : null}
+      {text ? <p className="mt-3 text-xs-tight text-neutral-600">{text}</p> : null}
 
       {rateGroups && rateGroups.length > 0 ? (
         <div className="mt-2 divide-y divide-neutral-100 border-t border-neutral-100">
           {rateGroups.map((group) => (
             <div key={group.id} className="divide-y divide-neutral-100">
               {group.title ? (
-                <p className="pb-1 pt-2 text-xs-tight font-medium text-neutral-400">
+                <p className="pb-1 pt-2 text-xs-tight font-medium text-neutral-600">
                   {group.title}
                 </p>
               ) : null}
@@ -96,8 +97,8 @@ export function MotorUnitCard({
                   key={row.id}
                   className="flex items-center justify-between py-1.5 text-xs"
                 >
-                  <span className="text-neutral-500">{row.label}</span>
-                  <span className="font-semibold">{row.value}</span>
+                  <span className="text-neutral-600">{row.label}</span>
+                  <span className="font-semibold text-neutral-900">{row.value}</span>
                 </div>
               ))}
             </div>

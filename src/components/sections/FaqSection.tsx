@@ -12,14 +12,14 @@ export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
 
   return (
-    <section id="faq" className="container-mid pb-24 pt-16">
+    <section id="faq" className="container-mid pb-16 pt-10 sm:pb-24 sm:pt-16">
       <SectionHeader
         align="center"
         heading={t.faqTitle1}
         headingLine2={t.faqTitle2}
       />
 
-      <div className="mx-auto mt-12 max-w-xl divide-y divide-neutral-200 border-y border-neutral-200">
+      <div className="mx-auto mt-8 max-w-xl divide-y divide-neutral-200 border-y border-neutral-200 sm:mt-12">
         {FAQ_ITEMS.map((faq, idx) => {
           const answerText = faq.answer(siteEnv.whatsappDisplay)[locale];
           const isOpen = openId === faq.id;

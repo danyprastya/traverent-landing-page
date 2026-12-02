@@ -1,9 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/plus-jakarta-sans';
+import localFont from 'next/font/local';
 import { LocaleProvider } from '@/context/LocaleContext';
 import { siteEnv } from '@/config/env';
 import { PRIMARY_SEO_KEYWORDS } from '@/constants/seo';
 import './globals.css';
+
+const plusJakarta = localFont({
+  src: './fonts/PlusJakartaSans-Variable.woff2',
+  weight: '400 700',
+  style: 'normal',
+  display: 'swap',
+  preload: true,
+  adjustFontFallback: 'Arial',
+  variable: '--font-jakarta',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -78,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" className={plusJakarta.variable}>
       <body>
         <LocaleProvider>{children}</LocaleProvider>
       </body>
