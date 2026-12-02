@@ -9,11 +9,16 @@ import { useEffect } from 'react';
 export function useRevealObserver(deps: ReadonlyArray<unknown> = []) {
   useEffect(() => {
     const targets = Array.from(
-      document.querySelectorAll<HTMLElement>('.reveal, .dia-reveal')
+      document.querySelectorAll<HTMLElement>('.reveal, .dia-reveal, #about-spell')
     );
     if (targets.length === 0) return;
 
     const activate = (el: HTMLElement) => {
+      if (el.id === 'about-spell') {
+        el.classList.add('spell-visible');
+        return;
+      }
+
       if (el.classList.contains('dia-reveal')) {
         el.classList.add('dia-animating');
         el.addEventListener(
@@ -30,7 +35,10 @@ export function useRevealObserver(deps: ReadonlyArray<unknown> = []) {
     };
 
     if (!('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-visible'));
+      targets.forEach((el) => {
+        if (el.id === 'about-spell') el.classList.add('spell-visible');
+        else el.classList.add('is-visible');
+      });
       return;
     }
 
@@ -42,13 +50,14 @@ export function useRevealObserver(deps: ReadonlyArray<unknown> = []) {
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
     );
 
     targets.forEach((el) => {
       if (
         el.classList.contains('is-visible') ||
-        el.classList.contains('dia-animating')
+        el.classList.contains('dia-animating') ||
+        el.classList.contains('spell-visible')
       ) {
         return;
       }

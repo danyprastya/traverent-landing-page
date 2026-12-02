@@ -43,8 +43,8 @@ export function FaqAccordionItem({
             <span
               aria-hidden="true"
               className={cn(
-                'text-xl font-light text-neutral-500 transition-transform duration-300',
-                isOpen && 'rotate-45'
+                'faq-plus text-xl font-light text-neutral-500',
+                isOpen && 'is-open'
               )}
             >
               +
@@ -62,10 +62,7 @@ export function FaqAccordionItem({
           id={panelId}
           role="region"
           aria-labelledby={triggerId}
-          className={cn(
-            'grid transition-[grid-template-rows,opacity] duration-300 ease-out',
-            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-          )}
+          className={cn('faq-body', isOpen && 'is-open')}
         >
           <div className="overflow-hidden">
             {text ? (
