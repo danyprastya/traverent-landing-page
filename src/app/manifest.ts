@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { siteEnv } from '@/config/env';
 
+export const dynamic = 'force-static';
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${siteEnv.siteName} - Sewa Motor di Bandung`,

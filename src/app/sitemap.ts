@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/constants/blogs';
 import { siteEnv } from '@/config/env';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
